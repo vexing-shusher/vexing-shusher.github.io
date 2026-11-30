@@ -26,3 +26,8 @@ Thumbs.db
 # legacy jekyll output
 _site/
 *.tsbuildinfo
+
+# local agent tooling and planning notes (keep out of the public repo)
+specs/
+.specify/
+.grok/
