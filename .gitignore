@@ -1,2 +1,33 @@
-_site/
+# dependencies
+node_modules/
 
+# next
+.next/
+out/
+
+# build and review artifacts
+build/
+dist/
+coverage/
+review/
+*.log
+
+# env
+.env*
+
+# os and editors
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# legacy jekyll output
+_site/
+*.tsbuildinfo
+
+# local agent tooling and planning notes (keep out of the public repo)
+specs/
+.specify/
+.grok/
