@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s · Yury Davydov",
   },
   description:
-    "AI engineer who ships production LLM systems, recommendations, and real-time vision. Open to roles.",
+    "I'm an AI engineer in Bangkok. I build LLM features, recommenders and real-time vision systems, and I'm open to new roles.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

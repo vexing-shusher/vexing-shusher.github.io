@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Signal lost",
-  description: "This page is missing. The profile is the way back.",
+  description: "This page doesn't exist.",
   path: "/",
   noindex: true,
 });
@@ -12,9 +12,9 @@ export default function NotFound() {
   return (
     <article className="stack">
       <h1>SIGNAL LOST</h1>
-      <p className="measure">This page is missing. The profile is the way back.</p>
+      <p className="measure">There’s nothing here. Probably a broken link, sorry about that.</p>
       <p>
-        <Link href="/">Return to profile</Link>
+        <Link href="/">Back to the main page</Link>
       </p>
     </article>
   );

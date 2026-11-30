@@ -25,3 +25,4 @@ Thumbs.db
 
 # legacy jekyll output
 _site/
+*.tsbuildinfo

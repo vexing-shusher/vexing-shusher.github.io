@@ -8,7 +8,9 @@
   --dim: #5c554c;
   --amber: #9a4518;
   --green: #0e6b3c;
-  --accent: #9a4518;
+  /* Light: amber carries secondary text, green marks active elements. */
+  --secondary: #9a4518;
+  --accent: #0e6b3c;
 }
 
 [data-theme="dark"] {
@@ -19,7 +21,9 @@
   --dim: #b3ab9f;
   --amber: #e39a4a;
   --green: #3dce7a;
-  --accent: #3dce7a;
+  /* Dark: green carries secondary text, amber marks active elements. */
+  --secondary: #3dce7a;
+  --accent: #e39a4a;
 }
 
 html,
@@ -75,9 +79,9 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
-  background: var(--text);
+  background: var(--accent);
   color: var(--bg);
   text-shadow: none;
 }
@@ -192,7 +196,7 @@ main:has(.publication-list) {
 }
 
 .tab-active {
-  background: var(--text);
+  background: var(--accent);
   color: var(--bg);
   text-shadow: none;
 }
@@ -221,7 +225,7 @@ h1 {
 
 .headline {
   margin: 0.35rem 0 0;
-  color: var(--accent);
+  color: var(--secondary);
   font-family: var(--font-display), ui-monospace, monospace;
   font-size: 1.25rem;
   text-shadow: none;
@@ -230,8 +234,6 @@ h1 {
 .measure,
 .lead,
 .readout,
-.timeline,
-.education,
 .project-body,
 .menu {
   max-width: 70ch;
@@ -240,7 +242,7 @@ h1 {
 .readout {
   display: grid;
   gap: 0.45rem;
-  margin: 0;
+  margin: 1.5rem 0 0.25rem;
 }
 
 .readout div {
@@ -250,7 +252,7 @@ h1 {
 }
 
 .readout dt {
-  color: var(--dim);
+  color: var(--secondary);
 }
 
 .readout dd {
@@ -271,7 +273,7 @@ h1 {
 }
 
 main a {
-  color: var(--green);
+  color: var(--accent);
 }
 
 .ui-button {
@@ -280,7 +282,7 @@ main a {
 
 .section-label {
   margin: 1.4rem 0 0.6rem;
-  color: var(--green);
+  color: var(--secondary);
   font-family: var(--font-display), ui-monospace, monospace;
   font-size: 1.35rem;
   text-shadow: none;
@@ -336,7 +338,7 @@ main a {
 
 .signal {
   display: block;
-  color: var(--green);
+  color: var(--secondary);
 }
 
 .theme-toggle {
@@ -367,13 +369,12 @@ main a {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--accent);
   transition: transform 0.15s ease;
 }
 
 [data-theme="dark"] .theme-toggle-thumb {
   transform: translateX(20px);
-  background: var(--green);
 }
 
 .theme-toggle-name::before {
@@ -390,7 +391,7 @@ main a {
   justify-content: center;
   min-height: 44px;
   padding: 0.4rem 0.85rem;
-  border: 1px solid var(--green);
+  border: 1px solid var(--accent);
   color: var(--text);
   text-decoration: none;
 }
@@ -405,8 +406,8 @@ main a {
 }
 
 .ui-badge-accent {
-  border-color: var(--green);
-  color: var(--green);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .ui-card {
@@ -435,6 +436,7 @@ main a {
 
 .project-body h2 {
   margin: 1.4rem 0 0.35rem;
+  color: var(--secondary);
   font-size: 1.6rem;
 }
 
@@ -444,7 +446,7 @@ main a {
 
 .project-body code {
   font-family: var(--font-body), ui-monospace, monospace;
-  color: var(--accent);
+  color: var(--secondary);
 }
 
 .publication-list,
@@ -462,6 +464,7 @@ main a {
 
 .year-group h2 {
   margin: 0 0 0.45rem;
+  color: var(--secondary);
   font-family: var(--font-body), ui-monospace, monospace;
   font-size: 1rem;
   font-weight: 600;
@@ -499,7 +502,7 @@ main a {
 }
 
 .menu span:first-child {
-  color: var(--dim);
+  color: var(--secondary);
 }
 
 .boot-overlay {
@@ -534,7 +537,7 @@ html[data-boot="1"] .boot-overlay {
   width: 0.55ch;
   height: 0.9em;
   margin-left: 0.25ch;
-  background: var(--text);
+  background: var(--accent);
   vertical-align: text-bottom;
   animation: caret-blink 1.05s steps(1) infinite;
 }
@@ -554,25 +557,78 @@ html[data-boot="1"] .boot-overlay {
   }
 }
 
+@media (min-width: 900px) {
+  .card-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .history {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.see-all {
+  margin: 0.75rem 0 0;
+}
+
+/* Experience and education: role and place first, dates on the right, details dimmed. */
+.history {
+  display: grid;
+  gap: 0 2.5rem;
+  margin-top: 0.5rem;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+}
+
+.entry-title {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--text);
+}
+
+.entry-sep {
+  color: var(--dim);
+}
+
+.entry-dates {
+  color: var(--dim);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.entry-desc {
+  margin: 0.15rem 0 0;
+  color: var(--dim);
+}
+
+.paper-flag {
+  vertical-align: baseline;
+}
+
 @media (max-width: 560px) {
+  /* Tabs and the toggle share one row; the toggle drops its text label. */
   .topbar {
-    flex-wrap: wrap;
-    row-gap: 0.1rem;
+    gap: 0.4rem;
   }
 
   .nav-tabs {
-    flex: 1 0 100%;
     gap: 0;
   }
 
   .tab {
-    padding: 0 0.3rem;
-    font-size: 1.02rem;
+    padding: 0 0.25rem;
+    font-size: 0.98rem;
     letter-spacing: 0.02em;
   }
 
-  .theme-toggle {
-    margin-left: auto;
+  .theme-toggle-name {
+    display: none;
   }
 }
 

@@ -39,9 +39,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </p>
       <h1>{project.title}</h1>
       <p className="tag-row">
-        <Badge tone={project.status === "in-review" ? "accent" : "dim"}>
-          {project.status === "in-review" ? "IN REVIEW" : "SHIPPED"}
-        </Badge>
+        {project.status === "in-review" ? <Badge tone="accent">IN REVIEW</Badge> : null}
         {project.tags.map((tag) => (
           <Badge key={tag}>{tag}</Badge>
         ))}

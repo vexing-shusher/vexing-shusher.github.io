@@ -23,9 +23,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
         {project.tags.map((tag) => (
           <Badge key={tag}>{tag}</Badge>
         ))}
-        <Badge tone={project.status === "in-review" ? "accent" : "dim"}>
-          {project.status === "in-review" ? "IN REVIEW" : "SHIPPED"}
-        </Badge>
+        {project.status === "in-review" ? <Badge tone="accent">IN REVIEW</Badge> : null}
       </p>
     </Card>
   );

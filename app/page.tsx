@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
 import { buttonVariants } from "@/components/ui/button";
 import { profile } from "@/content/profile";
@@ -8,7 +9,7 @@ import { getFeaturedProjects } from "@/lib/projects";
 export const metadata = pageMetadata({
   title: "Yury Davydov",
   description:
-    "AI engineer who ships production LLM systems, recommendations, and real-time vision. Open to roles.",
+    "I'm an AI engineer in Bangkok. I build LLM features, recommenders and real-time vision systems, and I'm open to new roles.",
   path: "/",
   absoluteTitle: true,
 });
@@ -52,10 +53,6 @@ export default async function ProfilePage() {
           <dt>Tools</dt>
           <dd>{profile.tools}</dd>
         </div>
-        <div>
-          <dt>Status</dt>
-          <dd>{profile.status}</dd>
-        </div>
       </dl>
       <p className="cv-row">
         <a className={buttonVariants()} href="/cv/Yury_Davydov_AI_Engineer.pdf">
@@ -66,40 +63,50 @@ export default async function ProfilePage() {
         </a>
       </p>
       <section>
-        <h2 className="section-label">Featured work</h2>
-        <div className="card-grid">
+        <h2 className="section-label">Things I’ve built</h2>
+        <div className="card-grid card-grid-3">
           {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
+        <p className="see-all">
+          <Link href="/projects/">See all projects →</Link>
+        </p>
       </section>
-      <section>
-        <h2 className="section-label">Experience</h2>
-        <ol className="timeline">
-          {profile.experience.map((job) => (
-            <li key={`${job.organization}-${job.start}`}>
-              <h3>{job.title}</h3>
-              <p className="job-org">{job.organization}</p>
-              <p className="job-meta">{job.displayRange}</p>
-              <p>{job.context}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section>
-        <h2 className="section-label">Education</h2>
-        <ul className="education">
-          {profile.education.map((item) => (
-            <li key={item.institution}>
-              <h3>
-                {item.degree} {item.field}
-              </h3>
-              <p>{item.institution}</p>
-              <p className="job-meta">{item.years}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="history">
+        <section>
+          <h2 className="section-label">Where I’ve worked</h2>
+          <ol className="timeline">
+            {profile.experience.map((job) => (
+              <li key={`${job.organization}-${job.start}`}>
+                <div className="entry-head">
+                  <h3 className="entry-title">
+                    {job.title} <span className="entry-sep">·</span> {job.organization}
+                  </h3>
+                  <span className="entry-dates">{job.displayRange}</span>
+                </div>
+                <p className="entry-desc">{job.context}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section>
+          <h2 className="section-label">Where I studied</h2>
+          <ul className="education">
+            {profile.education.map((item) => (
+              <li key={item.institution}>
+                <div className="entry-head">
+                  <h3 className="entry-title">
+                    {item.degree} {item.field}
+                  </h3>
+                  <span className="entry-dates">{item.years}</span>
+                </div>
+                <p className="entry-desc">{item.institution}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
     </article>
   );

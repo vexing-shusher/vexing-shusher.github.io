@@ -1,7 +1,7 @@
 ---
 title: "Open source: a result cache for ClickHouse AI functions"
 slug: clickhouse-ai-cache
-summary: "A server-wide C++ result cache for ClickHouse AI functions, currently in review."
+summary: "A C++ result cache for ClickHouse's AI functions. The pull request is in review."
 tags:
   - ClickHouse
   - C++
@@ -9,18 +9,19 @@ tags:
 links:
   - label: "Pull request"
     href: "https://github.com/ClickHouse/ClickHouse/pull/124076"
-order: 4
+period: "Open source, 2026"
+order: 5
 status: in-review
 ---
 
-## Problem
+## The problem
 
-ClickHouse AI functions repeated the same work for identical calls. A shared cache had to respect per-user keys, expire, and stay out of the way when sampling should not be reused.
+ClickHouse lets you call AI models straight from SQL. If you ran the same call twice, it paid for the same model request twice. I wanted a cache for that.
 
-## What I built
+## What I did
 
-A server-wide result cache for ClickHouse's AI functions, written in C++. It is an SLRU cache with time-to-live and per-user keys. Requests with temperature above 0 bypass the cache. `SYSTEM CLEAR AI FUNCTION RESULT CACHE` clears the cache and has its own access right. The change adds metrics, memory accounting, integration and stateless tests, and docs.
+I added a server-wide result cache in C++. It uses SLRU eviction with a time limit (TTL), and the cache key includes the user. Calls with temperature above 0 skip the cache, because those answers are supposed to vary. There's also a `SYSTEM CLEAR AI FUNCTION RESULT CACHE` command with its own access right, plus metrics, memory accounting, tests and docs.
 
-## Result
+## How it went
 
-The change is in review. The pull request is public, and this page does not treat the work as accepted upstream.
+The pull request is open and in review with the ClickHouse maintainers. I'll update this page once it's accepted.

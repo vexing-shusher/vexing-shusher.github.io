@@ -16,8 +16,7 @@ export default function PublicationsPage() {
   return (
     <article className="stack">
       <h1>Publications</h1>
-      <p className="measure">{SUMMARY}</p>
-      <p className="measure">Highlighted venues: Neural Networks (2023) and Sensors (2022, 2024).</p>
+      <p className="measure">This is from my research years: {SUMMARY}. If you only read a couple, start with the ones in Neural Networks (2023) and Sensors (2022, 2024).</p>
       <p className="cv-row">
         <a href="https://scholar.google.com/citations?user=T5ZI8X4AAAAJ&hl=en">Google Scholar</a>
         <a href="https://orcid.org/0000-0002-8596-4196">ORCID</a>

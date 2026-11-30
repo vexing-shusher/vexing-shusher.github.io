@@ -15,7 +15,7 @@ npm run dev
 
 ## Edit a project
 
-Change one file in `content/projects/`. Keep the filename and the `slug` the same. The body stays three sections, in this order: Problem, What I built, Result. The profile features four slugs (`llm-serving`, `recommender`, `realtime-vision`, `clickhouse-ai-cache`). `ab-testing` stays on the project index only.
+Change one file in `content/projects/`. Keep the filename and the `slug` the same. The body stays three sections, in this order: The problem, What I did, How it went. The home page features three slugs, set in `FEATURED_SLUGS` in `lib/projects.ts` (`llm-serving`, `voice-tutor`, `clickhouse-ai-cache`). The projects page lists all of them. To add a new project, also add its slug to `ALLOWED` in `lib/projects.ts` and its path to `INDEXABLE_PATHS` in `lib/metadata.ts`.
 
 ## Swap a CV
 

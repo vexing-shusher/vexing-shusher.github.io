@@ -26,14 +26,16 @@ export type Project = {
 };
 
 const ROOT = path.join(process.cwd(), "content", "projects");
-const HEADINGS = ["Problem", "What I built", "Result"];
-export const FEATURED_SLUGS = [
+const HEADINGS = ["The problem", "What I did", "How it went"];
+/** Shown on the home page, in this order. The projects page lists every project. */
+export const FEATURED_SLUGS = ["llm-serving", "voice-tutor", "clickhouse-ai-cache"] as const;
+const ALLOWED = new Set<string>([
   "llm-serving",
+  "voice-tutor",
   "recommender",
   "realtime-vision",
   "clickhouse-ai-cache",
-] as const;
-const ALLOWED = new Set<string>([...FEATURED_SLUGS, "ab-testing"]);
+]);
 const CLICKHOUSE_HREF = "https://github.com/ClickHouse/ClickHouse/pull/124076";
 
 let cache: Promise<Project[]> | null = null;
@@ -62,7 +64,7 @@ function loadOne(fileName: string, data: Record<string, unknown>, body: string):
     throw new Error(`${fileName}: slug must match the filename`);
   }
   if (!ALLOWED.has(slug)) {
-    throw new Error(`${fileName}: slug is not one of the five approved projects`);
+    throw new Error(`${fileName}: slug is not in the approved project list`);
   }
   const title = String(data.title ?? "").trim();
   const summary = String(data.summary ?? "").trim();

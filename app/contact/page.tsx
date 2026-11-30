@@ -30,7 +30,7 @@ const CHANNELS = [
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Email and public profiles. No contact form.",
+  description: "How to reach me: email works best.",
   path: "/contact/",
 });
 
@@ -38,7 +38,7 @@ export default function ContactPage() {
   return (
     <article className="stack">
       <h1>Contact</h1>
-      <p className="measure">Email and public profiles. No contact form.</p>
+      <p className="measure">Email is the fastest way to reach me. I’m also on these:</p>
       <ul className="menu">
         {CHANNELS.map((channel) => (
           <li key={channel.label}>

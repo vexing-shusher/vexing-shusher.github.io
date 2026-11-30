@@ -29,17 +29,18 @@ export type Profile = {
 
 export const profile: Profile = {
   name: "Yury Davydov",
-  headline: "AI Engineer: production LLM systems, recommendations, real-time vision",
+  headline: "AI engineer. I build LLM features, recommenders and real-time vision.",
   intro: [
-    "Yury Davydov is a physics graduate and former researcher with 17 papers on spiking neural networks and computer vision.",
-    "He then worked in real-time computer vision research and development.",
-    "He now ships LLM, recommendation, and image and video generation features to paying users of consumer AI apps. He designs systems end to end and works with AI coding agents daily.",
+    "Hi, I'm Yury. I started out in physics and did research for a while: 17 papers, mostly on spiking neural networks and computer vision.",
+    "Then I switched to real-time computer vision, getting cameras and motion sensors to work together fast enough to track things 200 times a second.",
+    "These days I build AI features for consumer apps that people actually pay for: LLM chat, recommendations, image and video generation. I like owning a feature from the model all the way to the screen, and I work with AI coding agents every day.",
+    "I'm in Bangkok and looking for my next role. If something here sounds useful to you, just send me an email.",
   ],
-  location: "Bangkok, Thailand (remote-friendly)",
-  focus: "LLM serving & routing, recommendation systems, applied computer vision",
+  location: "Bangkok, Thailand (happy to work remotely)",
+  focus: "LLM serving and routing, recommenders, computer vision",
   tools:
     "Python, C++, TypeScript, Go · PyTorch · vLLM · FastAPI · PostgreSQL · Docker/Kubernetes",
-  status: "open to roles",
+  status: "looking for my next role",
   experience: [
     {
       organization: "Studio Neiro",

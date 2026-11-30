@@ -107,10 +107,10 @@ if (fs.existsSync(cssPath)) {
       continue;
     }
     const tokens = {};
-    for (const found of block[1].matchAll(/--(bg|text|dim|accent|amber|green)\s*:\s*(#[0-9a-fA-F]{6})/g)) {
+    for (const found of block[1].matchAll(/--(bg|text|dim|accent|amber|green|secondary)\s*:\s*(#[0-9a-fA-F]{6})/g)) {
       tokens[found[1]] = found[2].toLowerCase();
     }
-    for (const name of ["text", "dim", "accent", "amber", "green"]) {
+    for (const name of ["text", "dim", "accent", "amber", "green", "secondary"]) {
       if (!tokens.bg || !tokens[name]) {
         fail(`${theme}: missing --bg or --${name}`);
         continue;

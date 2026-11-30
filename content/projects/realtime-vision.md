@@ -1,24 +1,24 @@
 ---
 title: "200 Hz multi-camera tracking in C++"
 slug: realtime-vision
-summary: "A concurrent C++ capture pipeline and a CPU tracker, both running at 200 Hz."
+summary: "A C++ capture pipeline and a CPU tracker that both keep up at 200 Hz."
 tags:
   - C++
   - tracking
   - ONNX
 period: "MotionX Studio, 2023–2025"
-order: 3
+order: 4
 status: shipped
 ---
 
-## Problem
+## The problem
 
-Multi-camera tracking had to fuse several cameras and IMUs at 200 Hz, and the tracker had to keep that rate on CPU.
+At MotionX we needed to track objects with several cameras and motion sensors (IMUs) at once, 200 times a second. The tracker also had to keep that pace on a regular CPU.
 
-## What I built
+## What I did
 
-A concurrent C++ capture pipeline fusing multiple cameras and IMUs at 200 Hz. A PyTorch multi-object tracker with 1% error, served at 200 Hz on CPU through ONNX Runtime.
+I wrote a concurrent C++ pipeline that captures and fuses all the cameras and IMUs at 200 Hz. Then I trained a multi-object tracker in PyTorch, with 1% error, and exported it to ONNX Runtime so it runs at 200 Hz on CPU.
 
-## Result
+## How it went
 
-Capture and tracking both held 200 Hz, with the tracker served on CPU, at MotionX Studio from 2023 to 2025.
+Capture and tracking both hold 200 Hz, and the tracker doesn't need a GPU.

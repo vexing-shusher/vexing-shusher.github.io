@@ -13,10 +13,10 @@ export const INDEXABLE_PATHS = [
   "/",
   "/projects/",
   "/projects/llm-serving/",
+  "/projects/voice-tutor/",
   "/projects/recommender/",
   "/projects/realtime-vision/",
   "/projects/clickhouse-ai-cache/",
-  "/projects/ab-testing/",
   "/publications/",
   "/contact/",
 ] as const;

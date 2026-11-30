@@ -26,7 +26,12 @@ export function PublicationList({ publications }: { publications: Publication[] 
                     {paper.title}
                   </a>
                   {paper.titleLanguage === "ru" ? " (in Russian)" : null}
-                  {paper.firstAuthor ? <span className="ui-badge ui-badge-accent"> First author</span> : null}
+                  {paper.firstAuthor ? (
+                    <>
+                      {" "}
+                      <span className="ui-badge ui-badge-accent paper-flag">First author</span>
+                    </>
+                  ) : null}
                 </p>
                 <p className="authors">
                   {paper.authors.map((author, index) => (

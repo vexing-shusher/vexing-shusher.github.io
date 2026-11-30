@@ -1,7 +1,7 @@
 ---
 title: "Serving a 12B dialogue LLM on one GPU"
 slug: llm-serving
-summary: "A self-hosted 12B dialogue model, quantized for one GPU, with provider routing and conversation memory."
+summary: "How I got a 12B dialogue model onto a single GPU, plus routing across 5 LLM providers."
 tags:
   - vLLM
   - quantization
@@ -11,14 +11,14 @@ order: 1
 status: shipped
 ---
 
-## Problem
+## The problem
 
-Paying users of a consumer AI app needed a dialogue model that could be served on a single GPU, a way to choose among providers by language and cost, and conversations that kept their context.
+The app needed a dialogue model we could host ourselves on one GPU. Different languages and costs also made different LLM providers a better fit for different requests. And conversations needed memory, so they didn't start from zero every time.
 
-## What I built
+## What I did
 
-Quantized a self-hosted 12B dialogue model to AWQ 4-bit and INT8 for single-GPU serving with vLLM. Routed traffic across 5 LLM providers by language and cost. Added conversation memory and proactive messaging.
+I quantized a self-hosted 12B dialogue model to AWQ 4-bit and INT8, so it fits on a single GPU, and served it with vLLM. Then I set up routing across 5 LLM providers that picks one per request based on language and cost. I also added conversation memory and proactive messages, so the bot can start a conversation and not only reply.
 
-## Result
+## How it went
 
-The dialogue stack runs as a single-GPU service, with provider routing, conversation memory, and proactive messaging, at Studio Neiro.
+All of it runs in production at Studio Neiro, for real users of the app.
