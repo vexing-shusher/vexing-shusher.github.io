@@ -2,7 +2,7 @@
 export const themeBootScript = `
 try {
   var theme = localStorage.getItem("theme");
-  if (theme === "green" || theme === "amber" || theme === "white") {
+  if (theme === "light" || theme === "dark") {
     document.documentElement.setAttribute("data-theme", theme);
   }
 } catch (e) {}

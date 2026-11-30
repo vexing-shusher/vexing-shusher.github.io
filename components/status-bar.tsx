@@ -1,5 +1,3 @@
-import { ThemeSwitch } from "@/components/theme-switch";
-
 export function StatusBar() {
   return (
     <footer className="status-bar">
@@ -14,7 +12,6 @@ export function StatusBar() {
         <span>GMT+7</span>
         <span className="status-open">STATUS: OPEN TO ROLES</span>
       </p>
-      <ThemeSwitch />
     </footer>
   );
 }

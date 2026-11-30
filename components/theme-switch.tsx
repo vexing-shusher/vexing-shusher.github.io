@@ -2,13 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-const THEMES = [
-  { id: "green", label: "Green" },
-  { id: "amber", label: "Amber" },
-  { id: "white", label: "Cool white" },
-] as const;
-
-type ThemeId = (typeof THEMES)[number]["id"];
+type ThemeId = "light" | "dark";
 
 const listeners = new Set<() => void>();
 
@@ -22,20 +16,21 @@ function notify() {
 }
 
 function isTheme(value: string | null): value is ThemeId {
-  return value === "green" || value === "amber" || value === "white";
+  return value === "light" || value === "dark";
 }
 
 function getSnapshot(): ThemeId {
   const current = document.documentElement.getAttribute("data-theme");
-  return isTheme(current) ? current : "green";
+  return isTheme(current) ? current : "light";
 }
 
 function getServerSnapshot(): ThemeId {
-  return "green";
+  return "light";
 }
 
 export function ThemeSwitch() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const dark = theme === "dark";
 
   function choose(next: ThemeId) {
     document.documentElement.setAttribute("data-theme", next);
@@ -48,12 +43,18 @@ export function ThemeSwitch() {
   }
 
   return (
-    <div className="theme-switch" role="group" aria-label="Theme">
-      {THEMES.map((item) => (
-        <button key={item.id} type="button" aria-pressed={theme === item.id} onClick={() => choose(item.id)}>
-          {item.label}
-        </button>
-      ))}
-    </div>
+    <button
+      type="button"
+      className="theme-toggle"
+      role="switch"
+      aria-checked={dark}
+      aria-label="Dark theme"
+      onClick={() => choose(dark ? "light" : "dark")}
+    >
+      <span className="theme-toggle-track" aria-hidden="true">
+        <span className="theme-toggle-thumb" />
+      </span>
+      <span className="theme-toggle-name" />
+    </button>
   );
 }

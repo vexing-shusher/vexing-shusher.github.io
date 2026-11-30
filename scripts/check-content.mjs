@@ -100,17 +100,17 @@ function contrast(foreground, background) {
 const cssPath = path.join(root, "app/globals.css");
 if (fs.existsSync(cssPath)) {
   const css = fs.readFileSync(cssPath, "utf8");
-  for (const theme of ["green", "amber", "white"]) {
+  for (const theme of ["light", "dark"]) {
     const block = css.match(new RegExp(`\\[data-theme="${theme}"\\]\\s*\\{([^}]+)\\}`));
     if (!block) {
       fail(`globals.css: missing [data-theme="${theme}"]`);
       continue;
     }
     const tokens = {};
-    for (const found of block[1].matchAll(/--(bg|text|dim|accent)\s*:\s*(#[0-9a-fA-F]{6})/g)) {
+    for (const found of block[1].matchAll(/--(bg|text|dim|accent|amber|green)\s*:\s*(#[0-9a-fA-F]{6})/g)) {
       tokens[found[1]] = found[2].toLowerCase();
     }
-    for (const name of ["text", "dim", "accent"]) {
+    for (const name of ["text", "dim", "accent", "amber", "green"]) {
       if (!tokens.bg || !tokens[name]) {
         fail(`${theme}: missing --bg or --${name}`);
         continue;

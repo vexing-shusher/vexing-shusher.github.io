@@ -4,6 +4,7 @@ import { IBM_Plex_Mono, VT323 } from "next/font/google";
 import { BootSequence } from "@/components/boot-sequence";
 import { NavTabs } from "@/components/nav-tabs";
 import { StatusBar } from "@/components/status-bar";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { TerminalFrame } from "@/components/terminal-frame";
 import { SITE } from "@/lib/metadata";
 import { themeBootScript } from "@/lib/theme-script";
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      data-theme="green"
+      data-theme="light"
       className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >
@@ -47,7 +48,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <TerminalFrame>
-          <NavTabs />
+          <div className="topbar">
+            <NavTabs />
+            <ThemeSwitch />
+          </div>
           <main id="content" tabIndex={-1}>
             {children}
           </main>
